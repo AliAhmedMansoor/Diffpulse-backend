@@ -45,8 +45,8 @@ CREATE TABLE `analyses` (
 LOCK TABLES `analyses` WRITE;
 /*!40000 ALTER TABLE `analyses` DISABLE KEYS */;
 INSERT INTO `analyses` VALUES
-(1,1,1,'https://github.com/diffpulse-demo/shop-api/pull/999',999,NULL,NULL,'failed',NULL,0,0,'PR_NOT_FOUND','Pull request #999 was not found in this repository.','pending',NULL,NULL,NULL,'2026-12-14 04:17:57','2026-12-14 04:17:57','2026-12-14 04:17:57'),
-(2,1,2,'https://github.com/diffpulse-demo/shop-api/pull/42',42,'Add discount codes at checkout','a1b2c3d4e5f6a7b8c9d0a1b2c3d4e5f6a7b8c9d0','done','single_pass',4,4,NULL,NULL,'completed',NULL,NULL,'Adds a DiscountCode model and applies codes to the cart total at checkout.','2026-12-15 04:17:57','2026-12-15 04:17:57','2026-12-15 04:17:57');
+(1,1,1,'https://github.com/diffpulse-demo/shop-api/pull/999',999,NULL,NULL,'failed',NULL,0,0,'PR_NOT_FOUND','Pull request #999 was not found in this repository.','pending',NULL,NULL,NULL,'2026-12-14 04:52:55','2026-12-14 04:52:55','2026-12-14 04:52:55'),
+(2,1,2,'https://github.com/diffpulse-demo/shop-api/pull/42',42,'Add discount codes at checkout','a1b2c3d4e5f6a7b8c9d0a1b2c3d4e5f6a7b8c9d0','done','single_pass',4,4,NULL,NULL,'completed',NULL,NULL,'Adds a DiscountCode model and applies codes to the cart total at checkout.','2026-12-15 04:52:55','2026-12-15 04:52:55','2026-12-15 04:52:55');
 /*!40000 ALTER TABLE `analyses` ENABLE KEYS */;
 UNLOCK TABLES;
 DROP TABLE IF EXISTS `cache`;
@@ -104,7 +104,7 @@ CREATE TABLE `changelogs` (
 LOCK TABLES `changelogs` WRITE;
 /*!40000 ALTER TABLE `changelogs` DISABLE KEYS */;
 INSERT INTO `changelogs` VALUES
-(1,2,'## Added\n- Discount codes can be applied at checkout.\n\n## Security\n- Review the payment configuration before release.','draft',NULL,NULL,'2026-12-15 04:17:57','2026-12-15 04:17:57');
+(1,2,'## Added\n- Discount codes can be applied at checkout.\n\n## Security\n- Review the payment configuration before release.','draft',NULL,NULL,'2026-12-15 04:52:55','2026-12-15 04:52:55');
 /*!40000 ALTER TABLE `changelogs` ENABLE KEYS */;
 UNLOCK TABLES;
 DROP TABLE IF EXISTS `failed_jobs`;
@@ -155,10 +155,10 @@ CREATE TABLE `findings` (
 LOCK TABLES `findings` WRITE;
 /*!40000 ALTER TABLE `findings` DISABLE KEYS */;
 INSERT INTO `findings` VALUES
-(1,2,'config/payments.php',12,'high','secret_leak','A Stripe secret key appears to be hard-coded.','pending',NULL,NULL,NULL,'2026-12-15 04:17:57','2026-12-15 04:17:57'),
-(2,2,'app/Http/Controllers/CheckoutController.php',57,'low','debug_leftover','dd() call left in the code.','dismissed','Removed in a follow-up commit before merging.',1,'2026-12-15 04:17:57','2026-12-15 04:17:57','2026-12-15 04:17:57'),
-(3,2,'app/Models/DiscountCode.php',NULL,'medium','missing_tests','Source file changed but no test file was changed.','pending',NULL,NULL,NULL,'2026-12-15 04:17:57','2026-12-15 04:17:57'),
-(4,2,'app/Services/CartService.php',88,'medium','ai_review','A discount larger than the cart total would make the total negative.','pending',NULL,NULL,NULL,'2026-12-15 04:17:57','2026-12-15 04:17:57');
+(1,2,'config/payments.php',12,'high','secret_leak','A Stripe secret key appears to be hard-coded.','pending',NULL,NULL,NULL,'2026-12-15 04:52:55','2026-12-15 04:52:55'),
+(2,2,'app/Http/Controllers/CheckoutController.php',57,'low','debug_leftover','dd() call left in the code.','dismissed','Removed in a follow-up commit before merging.',1,'2026-12-15 04:52:55','2026-12-15 04:52:55','2026-12-15 04:52:55'),
+(3,2,'app/Models/DiscountCode.php',NULL,'medium','missing_tests','Source file changed but no test file was changed.','pending',NULL,NULL,NULL,'2026-12-15 04:52:55','2026-12-15 04:52:55'),
+(4,2,'app/Services/CartService.php',88,'medium','ai_review','A discount larger than the cart total would make the total negative.','pending',NULL,NULL,NULL,'2026-12-15 04:52:55','2026-12-15 04:52:55');
 /*!40000 ALTER TABLE `findings` ENABLE KEYS */;
 UNLOCK TABLES;
 DROP TABLE IF EXISTS `job_batches`;
@@ -211,7 +211,7 @@ CREATE TABLE `migrations` (
   `migration` varchar(255) NOT NULL,
   `batch` int(11) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 LOCK TABLES `migrations` WRITE;
@@ -224,7 +224,8 @@ INSERT INTO `migrations` VALUES
 (5,'2026_12_15_000002_create_repository_members_table',1),
 (6,'2026_12_15_000003_create_analyses_table',1),
 (7,'2026_12_15_000004_create_findings_table',1),
-(8,'2026_12_15_000005_create_changelogs_table',1);
+(8,'2026_12_15_000005_create_changelogs_table',1),
+(9,'2026_12_15_000006_create_personal_access_tokens_table',1);
 /*!40000 ALTER TABLE `migrations` ENABLE KEYS */;
 UNLOCK TABLES;
 DROP TABLE IF EXISTS `password_reset_tokens`;
@@ -241,6 +242,31 @@ CREATE TABLE `password_reset_tokens` (
 LOCK TABLES `password_reset_tokens` WRITE;
 /*!40000 ALTER TABLE `password_reset_tokens` DISABLE KEYS */;
 /*!40000 ALTER TABLE `password_reset_tokens` ENABLE KEYS */;
+UNLOCK TABLES;
+DROP TABLE IF EXISTS `personal_access_tokens`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `personal_access_tokens` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `tokenable_type` varchar(255) NOT NULL,
+  `tokenable_id` bigint(20) unsigned NOT NULL,
+  `name` text NOT NULL,
+  `token` varchar(64) NOT NULL,
+  `abilities` text DEFAULT NULL,
+  `last_used_at` timestamp NULL DEFAULT NULL,
+  `expires_at` timestamp NULL DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `personal_access_tokens_token_unique` (`token`),
+  KEY `personal_access_tokens_tokenable_type_tokenable_id_index` (`tokenable_type`,`tokenable_id`),
+  KEY `personal_access_tokens_expires_at_index` (`expires_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+LOCK TABLES `personal_access_tokens` WRITE;
+/*!40000 ALTER TABLE `personal_access_tokens` DISABLE KEYS */;
+/*!40000 ALTER TABLE `personal_access_tokens` ENABLE KEYS */;
 UNLOCK TABLES;
 DROP TABLE IF EXISTS `repositories`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -263,7 +289,7 @@ CREATE TABLE `repositories` (
 LOCK TABLES `repositories` WRITE;
 /*!40000 ALTER TABLE `repositories` DISABLE KEYS */;
 INSERT INTO `repositories` VALUES
-(1,'diffpulse-demo','shop-api','https://github.com/diffpulse-demo/shop-api',1,'2026-12-15 04:17:57','2026-12-15 04:17:57');
+(1,'diffpulse-demo','shop-api','https://github.com/diffpulse-demo/shop-api',1,'2026-12-15 04:52:55','2026-12-15 04:52:55');
 /*!40000 ALTER TABLE `repositories` ENABLE KEYS */;
 UNLOCK TABLES;
 DROP TABLE IF EXISTS `repository_members`;
@@ -287,8 +313,8 @@ CREATE TABLE `repository_members` (
 LOCK TABLES `repository_members` WRITE;
 /*!40000 ALTER TABLE `repository_members` DISABLE KEYS */;
 INSERT INTO `repository_members` VALUES
-(1,1,1,'maintainer','2026-12-15 04:17:57','2026-12-15 04:17:57'),
-(2,1,2,'developer','2026-12-15 04:17:57','2026-12-15 04:17:57');
+(1,1,1,'maintainer','2026-12-15 04:52:55','2026-12-15 04:52:55'),
+(2,1,2,'developer','2026-12-15 04:52:55','2026-12-15 04:52:55');
 /*!40000 ALTER TABLE `repository_members` ENABLE KEYS */;
 UNLOCK TABLES;
 DROP TABLE IF EXISTS `sessions`;
@@ -331,8 +357,8 @@ CREATE TABLE `users` (
 LOCK TABLES `users` WRITE;
 /*!40000 ALTER TABLE `users` DISABLE KEYS */;
 INSERT INTO `users` VALUES
-(1,'Ali (Maintainer)','maintainer@diffpulse.test','2026-12-15 04:17:56','$2y$12$VjdY5cU8Lyn11HnIoVQPyOhCKJcF/N8/OEWLeXiJIeper4ae57NJC','1aw09BFC9i','2026-12-15 04:17:57','2026-12-15 04:17:57'),
-(2,'Bilal (Developer)','developer@diffpulse.test','2026-12-15 04:17:57','$2y$12$VjdY5cU8Lyn11HnIoVQPyOhCKJcF/N8/OEWLeXiJIeper4ae57NJC','U1TpWGTvUg','2026-12-15 04:17:57','2026-12-15 04:17:57');
+(1,'Ali (Maintainer)','maintainer@diffpulse.test','2026-12-15 04:52:55','$2y$12$39/VwHDP5egYq.F013ryXOGKQ8XwGcFXDlinFtw8M7uOBqqdTClWy','uHAfSDmmCc','2026-12-15 04:52:55','2026-12-15 04:52:55'),
+(2,'Bilal (Developer)','developer@diffpulse.test','2026-12-15 04:52:55','$2y$12$39/VwHDP5egYq.F013ryXOGKQ8XwGcFXDlinFtw8M7uOBqqdTClWy','RDuBz8swG6','2026-12-15 04:52:55','2026-12-15 04:52:55');
 /*!40000 ALTER TABLE `users` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
